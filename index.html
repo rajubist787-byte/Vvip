@@ -1,1 +1,301 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ताजा समाचार एप - २० पेज फिड</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding-bottom: 75px;
+    }
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .app-title { font-size: 18px; font-weight: 700; }
+    .app-badge {
+      font-size: 12px;
+      background: #2563eb;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .top-banner-bar {
+      background: #ffffff;
+      padding: 6px;
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .feed-container {
+      max-width: 640px;
+      margin: 12px auto;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .progress-box {
+      background: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .news-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .news-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .news-num {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .news-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
+    .news-desc { font-size: 14px; color: #475569; line-height: 1.55; }
+    .ad-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+    }
+    .ad-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      letter-spacing: 0.6px;
+      margin-bottom: 5px;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .btn-prev, .btn-next {
+      padding: 14px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-prev {
+      background: #cbd5e1;
+      color: #0f172a;
+      flex: 1;
+    }
+    .btn-next {
+      background: #16a34a;
+      color: #ffffff;
+      flex: 2;
+      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.3);
+    }
+    .btn-next:hover { background: #15803d; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      padding: 11px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-title">ताजा समाचार एप</div>
+    <span class="app-badge" id="headerPageBadge">पेज 1 / 20</span>
+  </header>
+
+  <!-- 1. Top 320x50 Banner -->
+  <div class="top-banner-bar">
+    <script>
+      atOptions = {
+        'key' : '0754258ae8700c86864e843155a883f6',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/0754258ae8700c86864e843155a883f6"></script>
+  </div>
+
+  <main class="feed-container">
+    <div class="progress-box">
+      <span id="pageStatus">पेज 1 (20 मध्ये)</span>
+      <span id="newsRange">खबर १ - ३</span>
+    </div>
+
+    <!-- News 1 -->
+    <div id="slotNews1"></div>
+
+    <!-- 2. Mid 300x250 Banner -->
+    <div class="ad-box">
+      <span class="ad-label">Sponsored</span>
+      <script>
+        atOptions = {
+          'key' : '344506e84c8a53e71331b6f5f031c886',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/344506e84c8a53e71331b6f5f031c886"></script>
+    </div>
+
+    <!-- News 2 & 3 -->
+    <div id="slotNews2" style="display:flex; flex-direction:column; gap:12px;"></div>
+
+    <!-- 3. Native Banner -->
+    <div class="ad-box">
+      <span class="ad-label">Recommended</span>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/4c4a9fdae2b6d1c34b29c3cd0cdc9b76"></script>
+      <div id="container-4c4a9fdae2b6d1c34b29c3cd0cdc9b76"></div>
+    </div>
+
+    <!-- Next / Previous Buttons -->
+    <div class="nav-actions">
+      <button class="btn-prev" id="prevBtn" onclick="changePage(-1)">← अघिल्लो</button>
+      <button class="btn-next" id="nextBtn" onclick="changePage(1)">अर्को समाचार पढ्नुहोस् →</button>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <span onclick="goToPage(1)" style="cursor:pointer;">होम (१)</span>
+    <span onclick="goToPage(5)" style="cursor:pointer;">मनोरञ्जन (५)</span>
+    <span onclick="goToPage(10)" style="cursor:pointer;">प्रविधि (१०)</span>
+    <span onclick="goToPage(15)" style="cursor:pointer;">खेलकुद (१५)</span>
+  </nav>
+
+  <script>
+    const totalPages = 20;
+    const perPage = 3;
+    const categories = ["प्रमुख समाचार", "मनोरञ्जन", "प्रविधि", "खेलकुद", "अर्थतन्त्र", "रोचक खबर"];
+
+    const allNews = Array.from({ length: totalPages * perPage }, (_, i) => {
+      const id = i + 1;
+      const cat = categories[i % categories.length];
+      return {
+        id: id,
+        category: cat,
+        title: `ताजा अपडेट #${id}: ${cat} सम्बन्धी आजको मुख्य समाचार`,
+        desc: `यो समाचार नम्बर ${id} को पूर्ण विवरण हो। यस खण्डमा पाठकका लागि उपयोगी, रोचक र ताजा जानकारी छोटो तथा स्पष्ट भाषामा प्रस्तुत गरिएको छ। अर्को खबर पढ्न तलको हरियो बटन थिच्नुहोस्।`
+      };
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    let currentPage = parseInt(params.get("page")) || 1;
+    if (currentPage < 1 || currentPage > totalPages) currentPage = 1;
+
+    function renderCard(item) {
+      return `
+        <article class="news-card">
+          <div class="news-meta">
+            <span class="news-tag">${item.category}</span>
+            <span class="news-num">खबर #${item.id}</span>
+          </div>
+          <h2 class="news-title">${item.title}</h2>
+          <p class="news-desc">${item.desc}</p>
+        </article>
+      `;
+    }
+
+    function initPage() {
+      const start = (currentPage - 1) * perPage;
+      const items = allNews.slice(start, start + perPage);
+
+      document.getElementById("headerPageBadge").textContent = `पेज ${currentPage} / ${totalPages}`;
+      document.getElementById("pageStatus").textContent = `पेज ${currentPage} (${totalPages} मध्ये)`;
+      document.getElementById("newsRange").textContent = `खबर ${start + 1} - ${start + items.length}`;
+
+      document.getElementById("slotNews1").innerHTML = renderCard(items[0]);
+      document.getElementById("slotNews2").innerHTML = items.slice(1).map(renderCard).join("");
+
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      if (currentPage === 1) {
+        prevBtn.style.display = "none";
+      }
+
+      if (currentPage === totalPages) {
+        nextBtn.textContent = "सुरुको पेजमा जानुहोस् ↺";
+      } else {
+        nextBtn.textContent = `अर्को समाचार (पेज ${currentPage + 1}) →`;
+      }
+    }
+
+    function changePage(step) {
+      let target = currentPage + step;
+      if (target > totalPages) target = 1;
+      if (target < 1) target = 1;
+      goToPage(target);
+    }
+
+    function goToPage(p) {
+      // अर्को पेजमा जाँदा popunder लोड नहोस् भनेर mark गर्ने
+      sessionStorage.setItem("popunderShown", "true");
+      window.location.search = `?page=${p}`;
+    }
+
+    // यदि यो सेसनमा अर्को पेजमा क्लिक गरिसकिएको छैन भने मात्र Popunder स्क्रिप्ट लोड गर्ने
+    if (!sessionStorage.getItem("popunderShown")) {
+      const popScript = document.createElement("script");
+      popScript.src = "https://afders.org/1/54b6167c9cfcd70982597ffd2696b2ea";
+      popScript.setAttribute("data-cfasync", "false");
+      document.body.appendChild(popScript);
+    }
+
+    initPage();
+  </script>
+</body>
+</html>
 
