@@ -1,301 +1,708 @@
 <!DOCTYPE html>
 <html lang="ne">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ताजा समाचार एप - २० पेज फिड</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding-bottom: 75px;
-    }
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: #0f172a;
-      color: #fff;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-    }
-    .app-title { font-size: 18px; font-weight: 700; }
-    .app-badge {
-      font-size: 12px;
-      background: #2563eb;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .top-banner-bar {
-      background: #ffffff;
-      padding: 6px;
-      display: flex;
-      justify-content: center;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .feed-container {
-      max-width: 640px;
-      margin: 12px auto;
-      padding: 0 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .progress-box {
-      background: #e2e8f0;
-      padding: 8px 12px;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-    }
-    .news-card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 15px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-      border: 1px solid #e2e8f0;
-    }
-    .news-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .news-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: #1d4ed8;
-      background: #dbeafe;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-    .news-num {
-      font-size: 11px;
-      color: #64748b;
-      font-weight: 600;
-    }
-    .news-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
-    .news-desc { font-size: 14px; color: #475569; line-height: 1.55; }
-    .ad-box {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 10px;
-      border: 1px dashed #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 60px;
-    }
-    .ad-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      color: #94a3b8;
-      letter-spacing: 0.6px;
-      margin-bottom: 5px;
-    }
-    .nav-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .btn-prev, .btn-next {
-      padding: 14px 16px;
-      border: none;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-prev {
-      background: #cbd5e1;
-      color: #0f172a;
-      flex: 1;
-    }
-    .btn-next {
-      background: #16a34a;
-      color: #ffffff;
-      flex: 2;
-      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.3);
-    }
-    .btn-next:hover { background: #15803d; }
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      display: flex;
-      justify-content: space-around;
-      padding: 11px 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-      z-index: 90;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nepal News Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Khand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3f7;color:#172033;font-family:Mukta,sans-serif}
+header{background:#111827;color:white;padding:17px}
+header b{font-size:21px;color:#ff3838}
+header small{display:block;color:#b9c1d0}
+nav{display:flex;overflow:auto;background:white;padding:12px;gap:9px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,0.05)}
+nav button,.btn{border:0;border-radius:9px;padding:10px 15px;background:#edf0f5;white-space:nowrap;font-family:inherit;font-weight:600}
+nav button.active,.primary{background:#d71920;color:white}
+main{padding:14px;max-width:880px;margin:auto}
+h3{margin-bottom:10px}
+.search{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:15px}
+.categories{display:flex;gap:8px;overflow:auto;margin:13px 0;padding-bottom:4px}
+.categories button{border:1px solid #ddd;background:white;border-radius:20px;padding:8px 13px;white-space:nowrap;font-family:inherit}
+.categories button.active{background:#171f30;color:white;border-color:#171f30}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.template{background:white;padding:7px;border-radius:12px;box-shadow:0 2px 9px #0000000c;display:flex;flex-direction:column}
+.preview{aspect-ratio:4/5;position:relative;overflow:hidden;background:#171717;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:11px;border-radius:8px}
+.preview img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.preview .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.12) 45%,rgba(0,0,0,0.88) 100%)}
+.preview .top-row{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.preview .brand{font-size:10px;font-weight:800;letter-spacing:0.4px;background:rgba(0,0,0,0.55);padding:3px 7px;border-radius:4px}
+.preview .tag{padding:3px 7px;width:max-content;font-size:10px;font-weight:700;border-radius:4px}
+.preview .headline{position:relative;z-index:2;font-family:Khand,Mukta;font-size:21px;line-height:1.22;font-weight:700;padding:6px 8px;border-radius:6px}
+.template p{font-weight:700;margin:8px 4px 6px;font-size:14px}
+.template button{width:100%;padding:9px;border:0;background:#182236;color:white;border-radius:7px;font-family:inherit;font-weight:600;margin-top:auto}
+
+/* Original Template style variations */
+.style-ribbon .tag{background:#e31c25;color:#fff}
+.style-ribbon .headline,.style-ribbon .canvasHeadline{background:rgba(17,24,39,0.85);border-left:4px solid #ff3838;color:#ffffff}
+
+.style-yellow .tag{background:#facc15;color:#111827}
+.style-yellow .headline,.style-yellow .canvasHeadline{background:rgba(0,0,0,0.75);border-bottom:3px solid #facc15;color:#ffffff}
+
+.style-banner .tag{background:#2563eb;color:#fff}
+.style-banner .headline,.style-banner .canvasHeadline{background:linear-gradient(90deg,#b91c1c,rgba(17,24,39,0.9));color:#ffffff}
+
+.style-clean .tag{background:#10b981;color:#052e16}
+.style-clean .headline,.style-clean .canvasHeadline{background:transparent;border:none;backdrop-filter:none;box-shadow:none;padding:0;text-shadow:0 2px 10px rgba(0,0,0,0.85);color:#ffffff}
+
+/* Big News Portal Style Variations */
+.style-portal-red .tag{background:#d71920;color:#fff;text-transform:uppercase;letter-spacing:0.5px}
+.style-portal-red .headline,.style-portal-red .canvasHeadline{background:linear-gradient(90deg,rgba(215,25,32,0.95),rgba(17,24,39,0.95));border-bottom:4px solid #facc15;color:#ffffff}
+
+.style-portal-navy .tag{background:#0f172a;color:#38bdf8;border:1px solid #38bdf8}
+.style-portal-navy .headline,.style-portal-navy .canvasHeadline{background:rgba(15,23,42,0.92);border-top:3px solid #38bdf8;border-bottom:3px solid #ef4444;color:#ffffff}
+
+.style-portal-gold .tag{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111827;font-weight:800}
+.style-portal-gold .headline,.style-portal-gold .canvasHeadline{background:rgba(17,24,39,0.88);border-left:5px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,0.4);color:#ffffff}
+
+.style-portal-quote .tag{background:#ffffff;color:#111827;font-weight:800}
+.style-portal-quote .headline,.style-portal-quote .canvasHeadline{background:rgba(0,0,0,0.75);border-left:5px solid #ffffff;border-radius:0 8px 8px 0;font-style:italic;color:#ffffff}
+
+.style-portal-glass .tag{background:rgba(239,68,68,0.9);color:#fff;backdrop-filter:blur(4px)}
+.style-portal-glass .headline,.style-portal-glass .canvasHeadline{background:rgba(15,23,42,0.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.28);color:#ffffff}
+
+.style-portal-urgent .tag{background:#dc2626;color:#fff;box-shadow:0 0 8px rgba(220,38,38,0.8)}
+.style-portal-urgent .headline,.style-portal-urgent .canvasHeadline{background:linear-gradient(180deg,rgba(153,27,27,0.92),rgba(17,24,39,0.96));border-top:4px solid #facc15;color:#ffffff}
+
+.style-portal-editorial .tag{background:#1e3a8a;color:#fff;letter-spacing:0.6px}
+.style-portal-editorial .headline,.style-portal-editorial .canvasHeadline{background:rgba(255,255,255,0.95);color:#0f172a;border-left:5px solid #1e3a8a;box-shadow:0 4px 14px rgba(0,0,0,0.35)}
+
+.style-portal-split .tag{background:#facc15;color:#111827}
+.style-portal-split .headline,.style-portal-split .canvasHeadline{background:linear-gradient(135deg,#0f172a 65%,#b91c1c 100%);border-bottom:4px solid #facc15;color:#ffffff}
+
+.style-portal-dark .tag{background:#e11d48;color:#fff}
+.style-portal-dark .headline,.style-portal-dark .canvasHeadline{background:rgba(9,9,11,0.92);border:1px solid #3f3f46;border-left:4px solid #e11d48;color:#ffffff}
+
+.style-portal-teal .tag{background:#0d9488;color:#fff}
+.style-portal-teal .headline,.style-portal-teal .canvasHeadline{background:linear-gradient(90deg,rgba(13,148,136,0.9),rgba(15,23,42,0.92));border-bottom:3px solid #2dd4bf;color:#ffffff}
+
+/* Clean Direct Photo Overlay Style */
+.style-portal-clean .tag{display:none}
+.style-portal-clean .headline,.style-portal-clean .canvasHeadline{background:transparent;border:none;backdrop-filter:none;box-shadow:none;padding:0;text-shadow:0 2px 12px rgba(0,0,0,0.92);color:#ffffff}
+.style-portal-clean .canvasTagBadge{display:none}
+.style-portal-clean .canvasBrand{top:16px;left:16px;background:rgba(15,23,42,0.72);padding:5px 11px;border-radius:6px}
+
+/* Center Quote Card Style with Top Quote Mark (Matching 7908.jpg) */
+.style-portal-quote-center .tag{display:none}
+.style-portal-quote-center .canvasTagBadge{display:none}
+.style-portal-quote-center .shade,.style-portal-quote-center .overlay{background:linear-gradient(180deg,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.68) 46%,rgba(0,0,0,0.18) 78%,rgba(0,0,0,0.55) 100%)}
+.style-portal-quote-center .headline,.style-portal-quote-center .canvasHeadline{background:transparent;border:none;backdrop-filter:none;box-shadow:none;padding:0;text-align:center;color:#ffffff;text-shadow:0 2px 12px rgba(0,0,0,0.95)}
+.style-portal-quote-center .headline::before,.style-portal-quote-center .canvasHeadline::before{content:"“";display:block;font-family:Georgia,serif;font-size:44px;line-height:0.65;margin-bottom:8px;color:#ffffff;text-align:center}
+
+#editor{display:none;background:white;padding:14px;border-radius:13px;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.canvas{width:min(100%,390px);aspect-ratio:4/5;margin:12px auto;background:#171717;position:relative;overflow:hidden;color:white;border-radius:6px;touch-action:none;user-select:none}
+.canvas img.bg-photo{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;pointer-events:none}
+.canvas .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.62) 0%,rgba(0,0,0,0.15) 50%,rgba(0,0,0,0.9) 100%);z-index:1;pointer-events:none}
+.canvas .canvasTagBadge{position:absolute;top:15px;left:15px;font-weight:800;font-size:12px;z-index:4;padding:4px 10px;border-radius:5px;display:inline-block;pointer-events:none}
+.canvas .canvasBrand{position:absolute;top:49px;left:15px;font-weight:800;font-size:15px;z-index:3;background:rgba(0,0,0,0.55);padding:4px 10px;border-radius:6px;color:#ffffff;pointer-events:none}
+.canvas .canvasLogo{position:absolute;top:12px;right:12px;width:62px;height:62px;object-fit:cover;z-index:4;background:#ffffff;padding:2px;border:2px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:none;pointer-events:none}
+.canvas .canvasLogo.circle{border-radius:50%}
+.canvas .canvasLogo.square{border-radius:8px}
+.canvas .canvasHeadline{position:absolute;left:16px;right:16px;top:auto;bottom:auto;font-family:Khand,Mukta;font-size:32px;line-height:1.22;font-weight:800;z-index:5;padding:10px 12px;border-radius:8px;cursor:grab;touch-action:none}
+.canvas .canvasHeadline:active{cursor:grabbing;outline:2px dashed rgba(255,222,0,0.85)}
+.drag-hint{text-align:center;font-size:12px;color:#475569;margin-top:-4px;margin-bottom:10px}
+
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.controls label{font-size:13px;font-weight:600}
+.controls input,.controls select{width:100%;padding:9px;border:1px solid #ddd;border-radius:7px;margin-top:4px;font-family:inherit;background:#fff}
+.controls input[type="color"]{padding:3px;height:40px}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+button{cursor:pointer}
+
+/* Unified Word Color Box */
+.word-box{background:#f8fafc;border:1px solid #dce3ec;padding:10px;border-radius:9px;margin-top:5px}
+.word-tools{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.word-tools input[type="color"]{width:40px;height:32px;padding:2px;margin:0;cursor:pointer;border-radius:6px}
+.quick-colors{display:flex;gap:6px;align-items:center}
+.q-color{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #94a3b8;cursor:pointer}
+.unified-words{background:#182236;color:#ffffff;padding:10px 12px;border-radius:8px;font-size:17px;font-weight:700;line-height:1.6}
+.word-item{cursor:pointer;padding:1px 3px;border-radius:4px;transition:background 0.15s}
+.word-item:hover{background:rgba(255,255,255,0.16)}
+
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
 </head>
 <body>
+<header>
+<b>NEPAL NEWS STUDIO</b>
+<small>Professional Nepali News Template Maker • 42 Templates</small>
+</header>
+<nav>
+<button class="active" onclick="showHome()">Home</button>
+<button onclick="filter('Breaking')">Breaking</button>
+<button onclick="filter('Politics')">Politics</button>
+<button onclick="filter('Entertainment')">Entertainment</button>
+<button onclick="filter('Sports')">Sports</button>
+<button onclick="filter('World')">World News</button>
+</nav>
+<main>
+<section id="home">
+<h3>Professional News Templates</h3>
+<input class="search" id="search" placeholder="Template खोज्नुहोस्..." oninput="render()">
+<div class="categories" id="cats"></div>
+<div class="grid" id="gallery"></div>
+</section>
 
-  <header class="app-header">
-    <div class="app-title">ताजा समाचार एप</div>
-    <span class="app-badge" id="headerPageBadge">पेज 1 / 20</span>
-  </header>
+<section id="editor">
+<button class="btn" onclick="showHome()">← Back to Templates</button>
+<h3>News Editing Studio</h3>
+<div class="canvas" id="canvas">
+<img class="bg-photo" id="photo" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800">
+<div class="overlay"></div>
+<div class="canvasTagBadge tag" id="canvasTag">BREAKING NEWS</div>
+<div class="canvasBrand" id="brand">मेरो समाचार</div>
+<img class="canvasLogo circle" id="customLogo" alt="Logo">
+<div class="canvasHeadline" id="headline">BREAKING NEWS : आजको मुख्य समाचार यहाँ लेख्नुहोस्</div>
+</div>
+<div class="drag-hint">💡 Text Box लाई औँला वा माउसले तान्दै माथि-तल सार्न सक्नुहुन्छ</div>
 
-  <!-- 1. Top 320x50 Banner -->
-  <div class="top-banner-bar">
-    <script>
-      atOptions = {
-        'key' : '0754258ae8700c86864e843155a883f6',
-        'format' : 'iframe',
-        'height' : 50,
-        'width' : 320,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bicea.org/22/0754258ae8700c86864e843155a883f6"></script>
+<div class="controls">
+<label class="full">समाचारको शीर्षक
+<input id="titleInput" value="BREAKING NEWS : आजको मुख्य समाचार यहाँ लेख्नुहोस्">
+</label>
+
+<!-- Single Unified Word Color Selector -->
+<div class="full">
+<label>कुन शब्दमा कुन रङ लगाउने? (रङ छानेर तलको शब्दमा क्लिक गर्नुहोस्)</label>
+<div class="word-box">
+  <div class="word-tools">
+    <input type="color" id="wordColorPicker" value="#ffde00" title="रङ छान्नुहोस्">
+    <div class="quick-colors">
+      <span class="q-color" style="background:#ffde00" onclick="setPicker('#ffde00')" title="पहेंलो"></span>
+      <span class="q-color" style="background:#ff3838" onclick="setPicker('#ff3838')" title="रातो"></span>
+      <span class="q-color" style="background:#00e676" onclick="setPicker('#00e676')" title="हरियो"></span>
+      <span class="q-color" style="background:#38bdf8" onclick="setPicker('#38bdf8')" title="निलो"></span>
+      <span class="q-color" style="background:#ffffff" onclick="setPicker('#ffffff')" title="सेतो"></span>
+    </div>
+    <button type="button" class="btn" style="padding:5px 10px;font-size:12px;margin-left:auto" onclick="resetWordColors()">रङ रिसेट गर्नुहोस्</button>
   </div>
+  <div class="unified-words" id="unifiedWords"></div>
+</div>
+</div>
 
-  <main class="feed-container">
-    <div class="progress-box">
-      <span id="pageStatus">पेज 1 (20 मध्ये)</span>
-      <span id="newsRange">खबर १ - ३</span>
-    </div>
+<label>पेजको नाम (नाम लेख्नुहोस्)
+<input id="brandInput" value="मेरो समाचार">
+</label>
 
-    <!-- News 1 -->
-    <div id="slotNews1"></div>
+<label>नामको रङ (Brand Color)
+<input type="color" id="brandColorInput" value="#ffffff">
+</label>
 
-    <!-- 2. Mid 300x250 Banner -->
-    <div class="ad-box">
-      <span class="ad-label">Sponsored</span>
-      <script>
-        atOptions = {
-          'key' : '344506e84c8a53e71331b6f5f031c886',
-          'format' : 'iframe',
-          'height' : 250,
-          'width' : 300,
-          'params' : {}
-        };
-      </script>
-      <script data-cfasync="false" src="https://bicea.org/22/344506e84c8a53e71331b6f5f031c886"></script>
-    </div>
+<label>Text Position (माथि / तल)
+<select id="posInput" onchange="updatePosition()">
+  <option value="down">तल (Down / Bottom)</option>
+  <option value="top">माथि (Top)</option>
+</select>
+</label>
 
-    <!-- News 2 & 3 -->
-    <div id="slotNews2" style="display:flex; flex-direction:column; gap:12px;"></div>
+<label>Logo आकार (Shape)
+<select id="logoShapeInput" onchange="updateLogoShape()">
+  <option value="circle">गोल आकार (Circle)</option>
+  <option value="square">चौकोस (Square)</option>
+</select>
+</label>
 
-    <!-- 3. Native Banner -->
-    <div class="ad-box">
-      <span class="ad-label">Recommended</span>
-      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/4c4a9fdae2b6d1c34b29c3cd0cdc9b76"></script>
-      <div id="container-4c4a9fdae2b6d1c34b29c3cd0cdc9b76"></div>
-    </div>
+<label>शीर्षकको आधारभूत रङ
+<input type="color" id="colorInput" value="#ffffff">
+</label>
 
-    <!-- Next / Previous Buttons -->
-    <div class="nav-actions">
-      <button class="btn-prev" id="prevBtn" onclick="changePage(-1)">← अघिल्लो</button>
-      <button class="btn-next" id="nextBtn" onclick="changePage(1)">अर्को समाचार पढ्नुहोस् →</button>
-    </div>
-  </main>
+<label>Font Size
+<input type="range" id="sizeInput" min="20" max="48" value="32">
+</label>
 
-  <nav class="bottom-nav">
-    <span onclick="goToPage(1)" style="cursor:pointer;">होम (१)</span>
-    <span onclick="goToPage(5)" style="cursor:pointer;">मनोरञ्जन (५)</span>
-    <span onclick="goToPage(10)" style="cursor:pointer;">प्रविधि (१०)</span>
-    <span onclick="goToPage(15)" style="cursor:pointer;">खेलकुद (१५)</span>
-  </nav>
+<label class="full">Background रङ
+<input type="color" id="bgInput" value="#171717">
+</label>
 
-  <script>
-    const totalPages = 20;
-    const perPage = 3;
-    const categories = ["प्रमुख समाचार", "मनोरञ्जन", "प्रविधि", "खेलकुद", "अर्थतन्त्र", "रोचक खबर"];
+<label class="full">फोटो परिवर्तन (Photo Change)
+<input type="file" id="upload" accept="image/*">
+</label>
 
-    const allNews = Array.from({ length: totalPages * perPage }, (_, i) => {
-      const id = i + 1;
-      const cat = categories[i % categories.length];
-      return {
-        id: id,
-        category: cat,
-        title: `ताजा अपडेट #${id}: ${cat} सम्बन्धी आजको मुख्य समाचार`,
-        desc: `यो समाचार नम्बर ${id} को पूर्ण विवरण हो। यस खण्डमा पाठकका लागि उपयोगी, रोचक र ताजा जानकारी छोटो तथा स्पष्ट भाषामा प्रस्तुत गरिएको छ। अर्को खबर पढ्न तलको हरियो बटन थिच्नुहोस्।`
-      };
+<label class="full">Logo Upload (गोल आकारमा देखिन्छ)
+<input type="file" id="logoUpload" accept="image/*">
+</label>
+</div>
+
+<div class="actions">
+<button class="btn" onclick="document.getElementById('photo').style.filter='blur(3px)'">Blur</button>
+<button class="btn" onclick="document.getElementById('photo').style.filter='none'">Clear Blur</button>
+<button class="btn primary" onclick="download()">PNG Download</button>
+</div>
+</section>
+</main>
+
+<script>
+const categories=['All','Breaking','Politics','Entertainment','Sports','World','Business','Technology','Viral Quote'];
+
+const designs=[
+  ['Breaking News 1','Breaking','BREAKING NEWS','style-ribbon','down'],
+  ['ताजा अपडेट २','Breaking','ताजा अपडेट','style-yellow','down'],
+  ['विशेष ब्रेकिङ ३','Breaking','विशेष खबर','style-banner','top'],
+  ['लाइभ रिपोर्ट ४','Breaking','लाइभ अपडेट','style-clean','down'],
+  ['राजनीतिक खबर १','Politics','राजनीतिक अपडेट','style-ribbon','down'],
+  ['संसद् विशेष २','Politics','संसद् अपडेट','style-yellow','top'],
+  ['नेतृत्व संवाद ३','Politics','विशेष संवाद','style-banner','down'],
+  ['नीति तथा निर्णय ४','Politics','महत्त्वपूर्ण निर्णय','style-clean','down'],
+  ['मनोरञ्जन खबर १','Entertainment','मनोरञ्जन अपडेट','style-yellow','down'],
+  ['सिनेमा विशेष २','Entertainment','फिल्म समाचार','style-ribbon','top'],
+  ['कलाकार चर्चा ३','Entertainment','कलाकार खबर','style-banner','down'],
+  ['संगीत अपडेट ४','Entertainment','म्युजिक अपडेट','style-clean','down'],
+  ['खेलकुद समाचार १','Sports','खेल अपडेट','style-ribbon','down'],
+  ['क्रिकेट विशेष २','Sports','क्रिकेट समाचार','style-yellow','top'],
+  ['फुटबल अपडेट ३','Sports','फुटबल खबर','style-banner','down'],
+  ['अन्तर्राष्ट्रिय खेल ४','Sports','खेलकुद विशेष','style-clean','down'],
+  ['विश्व समाचार १','World','विश्व अपडेट','style-banner','down'],
+  ['अन्तर्राष्ट्रिय खबर २','World','अन्तर्राष्ट्रिय अपडेट','style-ribbon','top'],
+  ['विश्व घटना ३','World','विश्व घटनाक्रम','style-yellow','down'],
+  ['वैश्विक रिपोर्ट ४','World','ग्लोबल रिपोर्ट','style-clean','down'],
+  ['आर्थिक समाचार १','Business','आर्थिक अपडेट','style-yellow','down'],
+  ['बजार तथा सेयर २','Business','बजार अपडेट','style-ribbon','top'],
+  ['व्यापार विशेष ३','Business','व्यापार खबर','style-banner','down'],
+  ['अर्थतन्त्र अपडेट ४','Business','अर्थ विशेष','style-clean','down'],
+  ['प्रविधि समाचार १','Technology','प्रविधि अपडेट','style-banner','down'],
+  ['डिजिटल दुनियाँ २','Technology','टेक समाचार','style-ribbon','top'],
+  ['नयाँ आविष्कार ३','Technology','टेक विशेष','style-yellow','down'],
+  ['विशेष भनाइ १','Viral Quote','विशेष भनाइ','style-clean','down'],
+  ['प्रेरणादायी कोट २','Viral Quote','आजको भनाइ','style-yellow','top'],
+  ['चर्चित भनाइ ३','Viral Quote','भाइरल भनाइ','style-ribbon','down'],
+
+  /* 10 Big News Portal Style Templates */
+  ['पोर्टल ब्रेकिङ रेड (Portal 1)','Breaking','BREAKING','style-portal-red','down'],
+  ['पोर्टल न्युज नेभी (Portal 2)','Politics','मुख्य समाचार','style-portal-navy','down'],
+  ['पोर्टल गोल्ड एक्सक्लुसिभ (Portal 3)','Business','एक्सक्लुसिभ','style-portal-gold','down'],
+  ['पोर्टल कोट कार्ड (Portal 4)','Viral Quote','विशेष भनाइ','style-portal-quote','down'],
+  ['पोर्टल ग्लास अपडेट (Portal 5)','Entertainment','ट्रेन्डिङ खबर','style-portal-glass','down'],
+  ['पोर्टल अर्जेन्ट अलर्ट (Portal 6)','Breaking','ताजा अलर्ट','style-portal-urgent','top'],
+  ['पोर्टल एडिटोरियल ह्वाइट (Portal 7)','Politics','सम्पादकीय','style-portal-editorial','down'],
+  ['पोर्टल स्प्लिट ड्युअल (Portal 8)','Sports','लाइभ स्कोर','style-portal-split','down'],
+  ['पोर्टल डार्क फोकस (Portal 9)','World','विश्व विशेष','style-portal-dark','down'],
+  ['पोर्टल टिल रिपोर्ट (Portal 10)','Technology','स्पेसल रिपोर्ट','style-portal-teal','down'],
+
+  /* Clean Overlay Style (Matching 7910.jpg) */
+  ['पोर्टल क्लिन ओभरले (Clean Photo Style)','Politics','राजनीतिक अपडेट','style-portal-clean','down'],
+
+  /* Quote Center Style with Top Quote Mark (Matching 7908.jpg) */
+  ['पोर्टल कोट सेन्टर (Quote Center Style)','Viral Quote','विशेष भनाइ','style-portal-quote-center','top']
+];
+
+const allStyleClasses=[
+  'style-ribbon','style-yellow','style-banner','style-clean',
+  'style-portal-red','style-portal-navy','style-portal-gold','style-portal-quote',
+  'style-portal-glass','style-portal-urgent','style-portal-editorial','style-portal-split',
+  'style-portal-dark','style-portal-teal','style-portal-clean','style-portal-quote-center'
+];
+
+let selected='All',current=0;
+let wordColors={};
+
+// Free vertical position (px from top of .canvas)
+let headlineTopPx = null;
+let isDragging = false;
+let dragStartY = 0;
+let dragStartTop = 0;
+
+const images=[
+  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800',
+  'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800',
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800',
+  'https://images.unsplash.com/photo-1521412644187-c49fa049e84d?w=800',
+  'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800',
+  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800'
+];
+
+function render(){
+  let q=document.getElementById('search').value.toLowerCase();
+  gallery.innerHTML='';
+  designs.forEach((d,i)=>{
+    if(selected!=='All'&&d[1]!==selected)return;
+    if(!d[0].toLowerCase().includes(q)&&!d[1].toLowerCase().includes(q)&&!d[2].toLowerCase().includes(q))return;
+    let el=document.createElement('div');
+    el.className='template';
+    el.innerHTML=`
+      <div class="preview ${d[3]}" style="background:${i%2?'#101827':'#202020'}">
+        <img src="${images[i%images.length]}">
+        <div class="shade"></div>
+        <div class="top-row">
+          <div class="brand">NEWS • ${d[1].toUpperCase()}</div>
+          <div class="tag">${d[2]}</div>
+        </div>
+        <div class="headline" style="${d[4]==='top'?'margin-bottom:auto;margin-top:8px':''}">${d[2]} : आजको मुख्य समाचार</div>
+      </div>
+      <p>${d[0]}</p>
+      <button onclick="edit(${i})">Edit Template</button>`;
+    gallery.appendChild(el);
+  });
+}
+
+function categoryButtons(){
+  cats.innerHTML=categories.map(c=>`<button class="${selected===c?'active':''}" onclick="filter('${c}')">${c}</button>`).join('');
+}
+
+function filter(c){selected=c;categoryButtons();render();showHome()}
+function showHome(){home.style.display='block';editor.style.display='none'}
+
+function applyTemplateStyleToCanvas(styleClass){
+  canvas.classList.remove(...allStyleClasses);
+  if(styleClass){
+    canvas.classList.add(styleClass);
+  }
+}
+
+function syncHeadlineTopToCanvas(){
+  if(headlineTopPx === null) return;
+  const maxTop = Math.max(12, canvas.clientHeight - headline.offsetHeight - 12);
+  headlineTopPx = Math.min(Math.max(12, headlineTopPx), maxTop);
+  headline.style.top = headlineTopPx + 'px';
+}
+
+function edit(i){
+  current=i;
+  const d=designs[i];
+  home.style.display='none';
+  editor.style.display='block';
+  photo.src=images[i%images.length];
+  photo.style.filter='none';
+
+  applyTemplateStyleToCanvas(d[3]);
+  document.getElementById('canvasTag').textContent=d[2];
+
+  colorInput.value=(d[3]==='style-portal-editorial')?'#0f172a':'#ffffff';
+  headline.style.fontStyle=(d[3]==='style-portal-quote')?'italic':'normal';
+
+  posInput.value=d[4]||'down';
+  titleInput.value=d[2]+' : आजको मुख्य समाचार यहाँ लेख्नुहोस्';
+  wordColors={};
+  updateHeadline();
+
+  requestAnimationFrame(()=>{
+    updatePosition();
+  });
+}
+
+function updatePosition(){
+  const h = canvas.clientHeight || 487;
+  const boxH = headline.offsetHeight || 90;
+  const currentStyle = designs[current] ? designs[current][3] : '';
+  if(posInput.value === 'top'){
+    headlineTopPx = (currentStyle === 'style-portal-quote-center') ? 32 : 92;
+  }else{
+    headlineTopPx = h - boxH - 26;
+  }
+  syncHeadlineTopToCanvas();
+}
+
+// Pointer Dragging for Moving Text Box Up / Down by Hand
+headline.addEventListener('pointerdown', (e)=>{
+  e.preventDefault();
+  isDragging = true;
+  headline.setPointerCapture(e.pointerId);
+  dragStartY = e.clientY;
+  dragStartTop = headline.offsetTop;
+});
+
+headline.addEventListener('pointermove', (e)=>{
+  if(!isDragging) return;
+  const deltaY = e.clientY - dragStartY;
+  headlineTopPx = dragStartTop + deltaY;
+  syncHeadlineTopToCanvas();
+});
+
+headline.addEventListener('pointerup', (e)=>{
+  if(!isDragging) return;
+  isDragging = false;
+  if(headline.hasPointerCapture(e.pointerId)){
+    headline.releasePointerCapture(e.pointerId);
+  }
+});
+
+headline.addEventListener('pointercancel', ()=>{
+  isDragging = false;
+});
+
+function updateLogoShape(){
+  customLogo.classList.remove('circle','square');
+  customLogo.classList.add(logoShapeInput.value==='square'?'square':'circle');
+}
+
+function updateHeadline(){
+  const text=titleInput.value;
+  const words=text.trim()?text.trim().split(/\s+/):[];
+  const baseColor=colorInput.value;
+
+  headline.innerHTML=words.map((w,idx)=>{
+    const c=wordColors[idx]||baseColor;
+    return `<span style="color:${c}">${w}</span>`;
+  }).join(' ');
+
+  const unifiedBox=document.getElementById('unifiedWords');
+  unifiedBox.innerHTML=words.map((w,idx)=>{
+    const c=wordColors[idx]||'#ffffff';
+    return `<span class="word-item" style="color:${c}" onclick="colorWord(${idx})">${w}</span>`;
+  }).join(' ');
+
+  if(headlineTopPx !== null){
+    requestAnimationFrame(()=>syncHeadlineTopToCanvas());
+  }
+}
+
+function colorWord(idx){
+  wordColors[idx]=document.getElementById('wordColorPicker').value;
+  updateHeadline();
+}
+
+function setPicker(hex){
+  document.getElementById('wordColorPicker').value=hex;
+}
+
+function resetWordColors(){
+  wordColors={};
+  updateHeadline();
+}
+
+titleInput.oninput=updateHeadline;
+brandInput.oninput=()=>brand.textContent=brandInput.value;
+brandColorInput.oninput=()=>brand.style.color=brandColorInput.value;
+colorInput.oninput=updateHeadline;
+sizeInput.oninput=()=>{
+  headline.style.fontSize=sizeInput.value+'px';
+  requestAnimationFrame(()=>syncHeadlineTopToCanvas());
+};
+bgInput.oninput=()=>canvas.style.background=bgInput.value;
+
+upload.onchange=e=>{
+  let f=e.target.files[0];
+  if(f)photo.src=URL.createObjectURL(f);
+};
+
+logoUpload.onchange=e=>{
+  let f=e.target.files[0];
+  if(!f)return;
+  customLogo.src=URL.createObjectURL(f);
+  customLogo.style.display='block';
+  updateLogoShape();
+};
+
+function drawImageToCanvas(ctx, imgEl, x, y, w, h){
+  return new Promise((resolve, reject)=>{
+    let im=new Image();
+    im.crossOrigin='anonymous';
+    im.onload=()=>{
+      ctx.drawImage(im, x, y, w, h);
+      resolve();
+    };
+    im.onerror=reject;
+    im.src=imgEl.src;
+  });
+}
+
+async function download(){
+  const c=document.createElement('canvas');
+  c.width=1080;
+  c.height=1350;
+  const ctx=c.getContext('2d');
+
+  ctx.fillStyle=bgInput.value;
+  ctx.fillRect(0,0,1080,1350);
+
+  try{
+    if(photo.style.filter && photo.style.filter.includes('blur')){
+      ctx.filter='blur(9px)';
+    }
+    await drawImageToCanvas(ctx, photo, 0, 0, 1080, 1350);
+    ctx.filter='none';
+  }catch(err){
+    alert('फोटो Export हुन सकेन। अर्को फोटो Upload गरेर प्रयास गर्नुहोस्।');
+    return;
+  }
+
+  const currentStyle=designs[current]?designs[current][3]:'style-ribbon';
+  const isQuoteCenter = (currentStyle === 'style-portal-quote-center');
+  const isBoxlessStyle = (currentStyle === 'style-portal-clean' || currentStyle === 'style-clean' || isQuoteCenter);
+
+  let g=ctx.createLinearGradient(0,0,0,1350);
+  if(isQuoteCenter){
+    g.addColorStop(0,'rgba(0,0,0,0.82)');
+    g.addColorStop(0.46,'rgba(0,0,0,0.68)');
+    g.addColorStop(0.78,'rgba(0,0,0,0.18)');
+    g.addColorStop(1,'rgba(0,0,0,0.55)');
+  }else{
+    g.addColorStop(0,'rgba(0,0,0,0.62)');
+    g.addColorStop(0.5,'rgba(0,0,0,0.15)');
+    g.addColorStop(1,'rgba(0,0,0,0.9)');
+  }
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,1080,1350);
+
+  const brandTopY = isBoxlessStyle ? 48 : 104;
+  const brandTextY = isBoxlessStyle ? 88 : 148;
+
+  // Template Tag Badge (hidden on clean/quote-center styles)
+  if(!isBoxlessStyle){
+    const tagText=document.getElementById('canvasTag').textContent||'NEWS';
+    ctx.font='800 30px Mukta, sans-serif';
+    const tagW=ctx.measureText(tagText).width;
+    const tagColors={
+      'style-ribbon':['#e31c25','#ffffff'],
+      'style-yellow':['#facc15','#111827'],
+      'style-banner':['#2563eb','#ffffff'],
+      'style-clean':['#10b981','#052e16'],
+      'style-portal-red':['#d71920','#ffffff'],
+      'style-portal-navy':['#0f172a','#38bdf8'],
+      'style-portal-gold':['#f59e0b','#111827'],
+      'style-portal-quote':['#ffffff','#111827'],
+      'style-portal-glass':['#ef4444','#ffffff'],
+      'style-portal-urgent':['#dc2626','#ffffff'],
+      'style-portal-editorial':['#1e3a8a','#ffffff'],
+      'style-portal-split':['#facc15','#111827'],
+      'style-portal-dark':['#e11d48','#ffffff'],
+      'style-portal-teal':['#0d9488','#ffffff']
+    };
+    const [tBg,tFg]=tagColors[currentStyle]||['#e31c25','#ffffff'];
+    ctx.fillStyle=tBg;
+    ctx.fillRect(45,42,tagW+28,46);
+    ctx.fillStyle=tFg;
+    ctx.fillText(tagText,59,74);
+  }
+
+  // Brand Name with custom color (hidden on quote-center unless logo isn't used; shown normally otherwise)
+  if(brandInput.value.trim() && !isQuoteCenter){
+    ctx.font='bold 42px Mukta, sans-serif';
+    const bw=ctx.measureText(brandInput.value).width;
+    ctx.fillStyle=isBoxlessStyle ? 'rgba(15,23,42,0.72)' : 'rgba(0,0,0,0.55)';
+    ctx.fillRect(45,brandTopY,bw+28,62);
+    ctx.fillStyle=brandColorInput.value||'#ffffff';
+    ctx.fillText(brandInput.value,59,brandTextY);
+  }
+
+  // Logo on Download Canvas (Circle or Square)
+  if(customLogo.style.display!=='none' && customLogo.src){
+    try{
+      const lx=880, ly=38, lsize=155;
+      ctx.save();
+      ctx.beginPath();
+      if(logoShapeInput.value==='square'){
+        ctx.roundRect(lx, ly, lsize, lsize, 18);
+      }else{
+        ctx.arc(lx + lsize/2, ly + lsize/2, lsize/2, 0, Math.PI*2);
+      }
+      ctx.closePath();
+      ctx.clip();
+      ctx.fillStyle='#ffffff';
+      ctx.fillRect(lx, ly, lsize, lsize);
+      await drawImageToCanvas(ctx, customLogo, lx, ly, lsize, lsize);
+      ctx.restore();
+
+      ctx.beginPath();
+      if(logoShapeInput.value==='square'){
+        ctx.roundRect(lx, ly, lsize, lsize, 18);
+      }else{
+        ctx.arc(lx + lsize/2, ly + lsize/2, lsize/2, 0, Math.PI*2);
+      }
+      ctx.lineWidth=5;
+      ctx.strokeStyle='#ffffff';
+      ctx.stroke();
+    }catch(e){}
+  }
+
+  // Headline Wrapping & Coloring
+  const words=titleInput.value.trim()?titleInput.value.trim().split(/\s+/):[];
+  const scale=1080/390;
+  const fontSize=Math.round(Number(sizeInput.value)*scale*0.92);
+  ctx.font=`${currentStyle==='style-portal-quote'?'italic ':''}800 ${fontSize}px Khand, Mukta, sans-serif`;
+
+  const maxWidth=isQuoteCenter ? 940 : 950;
+  const spaceWidth=ctx.measureText(' ').width;
+  let lines=[],currentLine=[],currentWidth=0;
+
+  words.forEach((w,idx)=>{
+    const wWidth=ctx.measureText(w).width;
+    const needed=currentLine.length===0?wWidth:spaceWidth+wWidth;
+    if(currentWidth+needed>maxWidth && currentLine.length>0){
+      lines.push(currentLine);
+      currentLine=[{word:w,idx:idx,width:wWidth}];
+      currentWidth=wWidth;
+    }else{
+      currentLine.push({word:w,idx:idx,width:wWidth});
+      currentWidth+=needed;
+    }
+  });
+  if(currentLine.length>0)lines.push(currentLine);
+
+  const lineHeight=fontSize*1.22;
+  const canvasH = canvas.clientHeight || 487;
+  const currentTopPx = (headlineTopPx !== null) ? headlineTopPx : headline.offsetTop;
+  const ratioY = Math.min(Math.max(currentTopPx / canvasH, 0.04), 0.85);
+
+  let startY = Math.round(ratioY * 1350) + fontSize * 0.82;
+  const minStartY = fontSize + 30;
+  const maxStartY = 1310 - (lines.length - 1) * lineHeight;
+  startY = Math.min(Math.max(startY, minStartY), Math.max(minStartY, maxStartY));
+
+  if(isQuoteCenter){
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 115px Georgia, serif';
+    const qMarkW = ctx.measureText('“').width;
+    ctx.fillText('“', (1080 - qMarkW) / 2, Math.max(115, startY - fontSize - 25));
+    ctx.font = `800 ${fontSize}px Khand, Mukta, sans-serif`;
+  }
+
+  if(!isBoxlessStyle){
+    const boxHeight = lines.length * lineHeight + 28;
+    const boxTop = startY - fontSize + 6;
+    ctx.fillStyle = (currentStyle === 'style-portal-editorial')
+      ? 'rgba(255,255,255,0.94)'
+      : 'rgba(15,23,42,0.84)';
+    ctx.fillRect(45, boxTop, 990, boxHeight);
+
+    if(currentStyle === 'style-portal-red' || currentStyle === 'style-portal-split'){
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(45, boxTop + boxHeight - 8, 990, 8);
+    }else if(currentStyle === 'style-portal-gold'){
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(45, boxTop, 12, boxHeight);
+    }else if(currentStyle === 'style-portal-editorial'){
+      ctx.fillStyle = '#1e3a8a';
+      ctx.fillRect(45, boxTop, 12, boxHeight);
+    }else if(currentStyle === 'style-portal-dark'){
+      ctx.fillStyle = '#e11d48';
+      ctx.fillRect(45, boxTop, 10, boxHeight);
+    }else if(currentStyle === 'style-portal-teal'){
+      ctx.fillStyle = '#2dd4bf';
+      ctx.fillRect(45, boxTop + boxHeight - 6, 990, 6);
+    }
+  }else{
+    ctx.shadowColor = 'rgba(0,0,0,0.92)';
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 4;
+  }
+
+  let y = startY;
+  lines.forEach(line=>{
+    const lineTotalWidth = line.reduce((sum, item, i)=>sum + item.width + (i < line.length - 1 ? spaceWidth : 0), 0);
+    let x = isQuoteCenter ? (1080 - lineTotalWidth) / 2 : (isBoxlessStyle ? 55 : 65);
+    line.forEach((item,i)=>{
+      ctx.fillStyle=wordColors[item.idx]||colorInput.value;
+      ctx.fillText(item.word,x,y);
+      x+=item.width+(i<line.length-1?spaceWidth:0);
     });
+    y+=lineHeight;
+  });
 
-    const params = new URLSearchParams(window.location.search);
-    let currentPage = parseInt(params.get("page")) || 1;
-    if (currentPage < 1 || currentPage > totalPages) currentPage = 1;
+  ctx.shadowColor = 'transparent';
+  ctx.shadowBlur = 0;
 
-    function renderCard(item) {
-      return `
-        <article class="news-card">
-          <div class="news-meta">
-            <span class="news-tag">${item.category}</span>
-            <span class="news-num">खबर #${item.id}</span>
-          </div>
-          <h2 class="news-title">${item.title}</h2>
-          <p class="news-desc">${item.desc}</p>
-        </article>
-      `;
-    }
+  let a=document.createElement('a');
+  a.download='news-template.png';
+  a.href=c.toDataURL('image/png');
+  a.click();
+}
 
-    function initPage() {
-      const start = (currentPage - 1) * perPage;
-      const items = allNews.slice(start, start + perPage);
-
-      document.getElementById("headerPageBadge").textContent = `पेज ${currentPage} / ${totalPages}`;
-      document.getElementById("pageStatus").textContent = `पेज ${currentPage} (${totalPages} मध्ये)`;
-      document.getElementById("newsRange").textContent = `खबर ${start + 1} - ${start + items.length}`;
-
-      document.getElementById("slotNews1").innerHTML = renderCard(items[0]);
-      document.getElementById("slotNews2").innerHTML = items.slice(1).map(renderCard).join("");
-
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-
-      if (currentPage === 1) {
-        prevBtn.style.display = "none";
-      }
-
-      if (currentPage === totalPages) {
-        nextBtn.textContent = "सुरुको पेजमा जानुहोस् ↺";
-      } else {
-        nextBtn.textContent = `अर्को समाचार (पेज ${currentPage + 1}) →`;
-      }
-    }
-
-    function changePage(step) {
-      let target = currentPage + step;
-      if (target > totalPages) target = 1;
-      if (target < 1) target = 1;
-      goToPage(target);
-    }
-
-    function goToPage(p) {
-      // अर्को पेजमा जाँदा popunder लोड नहोस् भनेर mark गर्ने
-      sessionStorage.setItem("popunderShown", "true");
-      window.location.search = `?page=${p}`;
-    }
-
-    // यदि यो सेसनमा अर्को पेजमा क्लिक गरिसकिएको छैन भने मात्र Popunder स्क्रिप्ट लोड गर्ने
-    if (!sessionStorage.getItem("popunderShown")) {
-      const popScript = document.createElement("script");
-      popScript.src = "https://afders.org/1/54b6167c9cfcd70982597ffd2696b2ea";
-      popScript.setAttribute("data-cfasync", "false");
-      document.body.appendChild(popScript);
-    }
-
-    initPage();
-  </script>
+categoryButtons();
+render();
+updateHeadline();
+updateLogoShape();
+</script>
 </body>
 </html>
-
